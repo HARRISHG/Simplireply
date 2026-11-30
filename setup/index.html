@@ -61,7 +61,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#127A5E;box-sh
 <header><a href="/" aria-label="Simplireply home"><img src="/assets/logo.svg" alt="simplireply"></a></header>
 
 <h1>Go live in 3 simple steps</h1>
-<p class="lead">Takes about 5 minutes. When you're done, tap <strong>Send on WhatsApp</strong>. We set up your bot and go live within 48 hours.</p>
+<p class="lead">Takes about 5 minutes. When you're done, tap <strong>Submit</strong>. We set up your bot and go live within 48 hours.</p>
 
 <ul class="checklist" aria-label="Your progress">
 <li id="c1"><span class="tick">✓</span>Pay ₹2,000 deposit</li>
@@ -70,6 +70,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#127A5E;box-sh
 </ul>
 
 <form id="f" novalidate>
+<input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
 <!-- STEP 1 -->
 <section class="card" id="s1">
@@ -140,10 +141,17 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#127A5E;box-sh
 <div class="err" id="formErr">Please fill the highlighted fields and tick the box.</div>
 
 <div class="send">
-<button type="submit" class="btn btn-k" id="sendBtn">Send on WhatsApp</button>
-<p class="small">Opens WhatsApp with your details filled in. Just press send.</p>
+<button type="submit" class="btn btn-k" id="sendBtn">Submit</button>
+<p class="small" id="sendNote">We'll confirm your deposit and go-live date on WhatsApp within 24 hours.</p>
 </div>
 </form>
+
+<section class="card" id="thanks" style="display:none;text-align:center;padding:40px 24px">
+<div style="width:56px;height:56px;border-radius:50%;background:#127A5E;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:12px">✓</div>
+<h2 style="font-size:26px;margin-bottom:8px">Thank you, you're all set!</h2>
+<p class="hint" style="margin:0 auto 20px;max-width:420px">We've got your details. We'll check your deposit and message you on WhatsApp within 24 hours with your go-live date.</p>
+<a class="btn btn-g" href="https://wa.me/917094596877?text=Hi%2C%20I%27ve%20submitted%20the%20Simplireply%20setup%20form" target="_blank" rel="noopener">Questions? Message us on WhatsApp</a>
+</section>
 </div>
 
 <script>
@@ -152,6 +160,8 @@ var UPI_ID = 'harrish.prof@oksbi';
 var PAYEE = 'Simplireply';
 var AMOUNT = 2000;
 var WHATSAPP = '917094596877';
+// Google Apps Script web app URL that saves each submission to the Google Sheet
+var SHEET_URL = '';
 // ========================================================================
 
 var $ = function (id) { return document.getElementById(id); };
@@ -219,31 +229,25 @@ $('f').addEventListener('submit', function (ev) {
     return;
   }
   $('formErr').style.display = 'none';
-  var v = function (id) { return $(id).value.trim(); };
-  var msg = [
-    '*Simplireply setup form*',
-    '',
-    '*Deposit UTR:* ' + v('utr').replace(/\s/g, ''),
-    '',
-    '*Name:* ' + v('name'),
-    '*Business:* ' + v('biz') + ', ' + v('city'),
-    '*Type:* ' + v('type'),
-    '*Bot WhatsApp number:* ' + v('wa'),
-    '*Email:* ' + v('email'),
-    '*Main goal:* ' + v('goal'),
-    '',
-    '*Services and prices:*', v('services'),
-    '',
-    '*Hours:* ' + v('hours'),
-    '*Address:* ' + v('address'),
-    '',
-    '*Top questions:*', v('faq') || '-',
-    '',
-    '*Enquiry alerts to:* ' + v('alerts'),
-    '',
-    'I understand the deposit is refundable and Meta charges are paid by me.'
-  ].join('\n');
-  window.location.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
+  var btn = $('sendBtn');
+  btn.disabled = true; btn.textContent = 'Submitting…';
+  var data = new URLSearchParams();
+  fields.forEach(function (id) { data.append(id, $(id).value.trim()); });
+  data.set('utr', $('utr').value.replace(/\s/g, ''));
+  data.append('website', $('website').value);
+  function done() {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    $('f').style.display = 'none';
+    document.querySelector('.checklist').style.display = 'none';
+    $('thanks').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+  function fail() {
+    btn.disabled = false; btn.textContent = 'Submit';
+    $('sendNote').innerHTML = 'Could not submit. Please check your internet and try again, or <a href="https://wa.me/' + WHATSAPP + '">message us on WhatsApp</a>.';
+  }
+  if (!SHEET_URL) { fail(); return; }
+  fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: data }).then(done).catch(fail);
 });
 </script>
 </body>
