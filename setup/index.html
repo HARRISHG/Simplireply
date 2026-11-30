@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simplireply setup: go live in 3 steps</title>
+<meta name="description" content="Simplireply onboarding: pay the refundable deposit, share your business details, and we go live within 48 hours.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F5F3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#F6F5F3;color:#0F201B;font-family:Geist,'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:#127A5E}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 120px}
+header{padding:20px 0 8px}
+header img{height:28px;width:auto;display:block}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.15;font-weight:500;letter-spacing:-0.02em;margin:24px 0 8px}
+.lead{color:#5A6B65;font-size:16px;margin:0 0 20px}
+.checklist{list-style:none;padding:0;margin:0 0 28px;display:flex;flex-wrap:wrap;gap:8px}
+.checklist li{display:flex;align-items:center;gap:8px;background:#FFFFFF;border-radius:9999px;padding:8px 14px;font-size:14px;color:#3A4A45;box-shadow:0 1px 3px rgba(15,32,27,0.08)}
+.tick{width:20px;height:20px;border-radius:50%;border:2px solid #C9D3CF;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:12px;color:#FFFFFF}
+.done .tick{background:#127A5E;border-color:#127A5E}
+.done{color:#0F201B !important}
+.card{background:#FFFFFF;border-radius:14px;box-shadow:0 1px 3px rgba(15,32,27,0.08);padding:24px;margin-bottom:16px}
+.step{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.num{width:32px;height:32px;border-radius:50%;background:#EEEDEA;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;flex:none}
+.card.done .num{background:#127A5E;color:#FFFFFF}
+h2{font-size:21px;font-weight:500;margin:0}
+.hint{color:#5A6B65;font-size:14px;margin:0 0 18px}
+label{display:block;font-size:15px;font-weight:500;margin:16px 0 6px}
+label small{font-weight:400;color:#5A6B65}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #D6DCD9;border-radius:10px;background:#FFFFFF;color:#0F201B}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#127A5E;box-shadow:0 0 0 3px #D9F5EA}
+.pay{background:#F4F3F1;border-radius:12px;padding:18px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.pay .amt{font-size:32px;font-weight:500;letter-spacing:-0.02em}
+.upi{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.upi code{font-family:inherit;font-size:17px;font-weight:600;background:#FFFFFF;padding:6px 10px;border-radius:8px}
+#qr{background:#FFFFFF;border-radius:10px;padding:8px;line-height:0}
+#qr:empty{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:500;font-size:16px;border:0;border-radius:10px;padding:14px 22px;min-height:48px;cursor:pointer;text-decoration:none}
+.btn-k{background:#0F201B;color:#FFFFFF}.btn-k:hover{background:#2A3A35;color:#FFFFFF}
+.btn-g{background:#127A5E;color:#FFFFFF}.btn-g:hover{background:#0D5542;color:#FFFFFF}
+.btn-s{background:#EEEDEA;color:#0F201B;padding:8px 12px;min-height:36px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:400;margin:4px 0 0}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:#127A5E;flex:none}
+.err{color:#B3261E;font-size:14px;margin-top:6px;display:none}
+.send{position:sticky;bottom:0;background:rgba(246,245,243,0.95);padding:14px 0;margin-top:8px}
+.send .btn{width:100%}
+.small{font-size:13px;color:#5A6B65;text-align:center;margin:8px 0 0}
+.mobile-only{display:none}
+@media (max-width:720px){.mobile-only{display:inline-flex}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="/" aria-label="Simplireply home"><img src="/assets/logo.svg" alt="simplireply"></a></header>
+
+<h1>Go live in 3 simple steps</h1>
+<p class="lead">Takes about 5 minutes. When you're done, tap <strong>Submit</strong>. We set up your bot and go live within 48 hours.</p>
+
+<ul class="checklist" aria-label="Your progress">
+<li id="c1"><span class="tick">✓</span>Pay ₹2,000 deposit</li>
+<li id="c2"><span class="tick">✓</span>Your business</li>
+<li id="c3"><span class="tick">✓</span>What the bot should say</li>
+</ul>
+
+<form id="f" novalidate>
+<input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+<!-- STEP 1 -->
+<section class="card" id="s1">
+<div class="step"><span class="num">1</span><h2>Pay the ₹2,000 refundable deposit</h2></div>
+<p class="hint">This holds your free slot. It's fully refundable.</p>
+<div class="pay">
+<div id="qr"></div>
+<div>
+<div class="amt">₹2,000</div>
+<div id="upiBox">
+<div class="upi">UPI ID: <code id="upiId"></code> <button type="button" class="btn btn-s" id="copyUpi">Copy</button></div>
+<a class="btn btn-g mobile-only" id="payBtn" href="#" style="margin-top:12px">Pay with any UPI app</a>
+</div>
+<p id="noUpi" style="display:none;margin:6px 0 0;color:#5A6B65;font-size:15px">We'll send you the UPI ID on WhatsApp.</p>
+</div>
+</div>
+<label for="utr">UPI transaction ID (UTR) <small>· the 12-digit number in your UPI app after paying</small></label>
+<input type="text" id="utr" name="utr" inputmode="numeric" maxlength="16" placeholder="e.g. 412345678901" autocomplete="off">
+<div class="err" id="utrErr">Please enter the 12-digit UTR number.</div>
+</section>
+
+<!-- STEP 2 -->
+<section class="card" id="s2">
+<div class="step"><span class="num">2</span><h2>Your business</h2></div>
+<label for="name">Your name</label>
+<input type="text" id="name" name="name" autocomplete="name" required>
+<label for="biz">Business name</label>
+<input type="text" id="biz" name="biz" autocomplete="organization" required>
+<label for="city">City</label>
+<input type="text" id="city" name="city" required>
+<label for="type">Type of business</label>
+<select id="type" name="type" required>
+<option value="">Choose one</option>
+<option>Clinic / doctor</option><option>Dental clinic</option><option>Skin, hair or wellness</option>
+<option>Coaching institute</option><option>Gym or fitness</option><option>Salon or spa</option>
+<option>Real estate</option><option>Other</option>
+</select>
+<label for="wa">WhatsApp number for the bot <small>· with country code</small></label>
+<input type="tel" id="wa" name="wa" autocomplete="tel" placeholder="+91 98765 43210" required>
+<label for="email">Email for your weekly ₹ report</label>
+<input type="email" id="email" name="email" autocomplete="email" required>
+<label for="goal">Main thing you want the bot to do</label>
+<select id="goal" name="goal" required>
+<option value="">Choose one</option>
+<option>Book appointments</option><option>Turn more leads into customers</option>
+<option>Answer common customer questions</option><option>Follow up with people who didn't buy</option>
+<option>Bring old customers back</option><option>Something else</option>
+</select>
+</section>
+
+<!-- STEP 3 -->
+<section class="card" id="s3">
+<div class="step"><span class="num">3</span><h2>What the bot should say</h2></div>
+<p class="hint">Rough notes are fine. We write the final messages for you.</p>
+<label for="services">Main services and prices</label>
+<textarea id="services" name="services" placeholder="Consultation ₹500&#10;Teeth cleaning ₹1,500&#10;Root canal from ₹4,000" required></textarea>
+<label for="hours">Working days and hours</label>
+<input type="text" id="hours" name="hours" placeholder="Mon–Sat, 9 AM – 8 PM" required>
+<label for="address">Address and Google Maps link</label>
+<textarea id="address" name="address" style="min-height:72px" required></textarea>
+<label for="faq">Top questions customers ask <small>· optional</small></label>
+<textarea id="faq" name="faq" placeholder="One per line, with your usual answer"></textarea>
+<label for="alerts">Who gets new enquiry alerts? <small>· name and WhatsApp number</small></label>
+<input type="text" id="alerts" name="alerts" placeholder="Anu, front desk, +91 98765 43210" required>
+</section>
+
+<label class="check" for="agree"><input type="checkbox" id="agree"> I understand the ₹2,000 deposit is refundable, and Meta's per-message WhatsApp charges are paid by me.</label>
+<div class="err" id="formErr">Please fill the highlighted fields and tick the box.</div>
+
+<div class="send">
+<button type="submit" class="btn btn-k" id="sendBtn">Submit</button>
+<p class="small" id="sendNote">We'll confirm your deposit and go-live date on WhatsApp within 24 hours.</p>
+</div>
+</form>
+
+<section class="card" id="thanks" style="display:none;text-align:center;padding:40px 24px">
+<div style="width:56px;height:56px;border-radius:50%;background:#127A5E;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:12px">✓</div>
+<h2 style="font-size:26px;margin-bottom:8px">Thank you, you're all set!</h2>
+<p class="hint" style="margin:0 auto 20px;max-width:420px">We've got your details. We'll check your deposit and message you on WhatsApp within 24 hours with your go-live date.</p>
+<a class="btn btn-g" href="https://wa.me/917094596877?text=Hi%2C%20I%27ve%20submitted%20the%20Simplireply%20setup%20form" target="_blank" rel="noopener">Questions? Message us on WhatsApp</a>
+</section>
+</div>
+
+<script>
+// ===== SETTINGS: put your UPI ID here (leave '' to hide the pay box) =====
+var UPI_ID = 'harrish.prof@oksbi';
+var PAYEE = 'Simplireply';
+var AMOUNT = 2000;
+var WHATSAPP = '917094596877';
+// Google Apps Script web app URL that saves each submission to the Google Sheet
+var SHEET_URL = 'https://script.google.com/macros/s/AKfycbyW-BkKb8srbnamSdFTX0zN-JHVDAw3GW4TYVr_UiSNg4DgV37M3uhgXZZE7hoLUosD/exec';
+// ========================================================================
+
+var $ = function (id) { return document.getElementById(id); };
+var fields = ['utr','name','biz','city','type','wa','email','goal','services','hours','address','faq','alerts'];
+var KEY = 'sr-setup-draft';
+
+function upiLink() {
+  return 'upi://pay?pa=' + encodeURIComponent(UPI_ID) + '&pn=' + encodeURIComponent(PAYEE) +
+    '&am=' + AMOUNT + '&cu=INR&tn=' + encodeURIComponent('Simplireply refundable deposit');
+}
+
+if (UPI_ID) {
+  $('upiId').textContent = UPI_ID;
+  $('payBtn').href = upiLink();
+  var s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
+  s.onload = function () {
+    try { var q = qrcode(0, 'M'); q.addData(upiLink()); q.make(); $('qr').innerHTML = q.createImgTag(4, 0); } catch (e) {}
+  };
+  document.head.appendChild(s);
+} else {
+  $('upiBox').style.display = 'none';
+  $('noUpi').style.display = 'block';
+}
+
+$('copyUpi').addEventListener('click', function () {
+  var b = this;
+  try { navigator.clipboard.writeText(UPI_ID).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }); } catch (e) {}
+});
+
+function utrOk() { return /^\d{12}$/.test($('utr').value.replace(/\s/g, '')); }
+function filled(ids) { return ids.every(function (id) { return $(id).value.trim() !== ''; }); }
+var step2 = ['name','biz','city','type','wa','email','goal'];
+var step3 = ['services','hours','address','alerts'];
+
+function refresh() {
+  var d1 = utrOk(), d2 = filled(step2) && /\S+@\S+\.\S+/.test($('email').value), d3 = filled(step3);
+  [[d1,'c1','s1'],[d2,'c2','s2'],[d3,'c3','s3']].forEach(function (x) {
+    $(x[1]).classList.toggle('done', x[0]); $(x[2]).classList.toggle('done', x[0]);
+  });
+  try { var o = {}; fields.forEach(function (id) { o[id] = $(id).value; }); localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  return d1 && d2 && d3;
+}
+
+try {
+  var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+  fields.forEach(function (id) { if (saved[id]) $(id).value = saved[id]; });
+} catch (e) {}
+
+fields.forEach(function (id) { $(id).addEventListener('input', refresh); $(id).addEventListener('change', refresh); });
+refresh();
+
+$('f').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var ok = refresh();
+  $('utrErr').style.display = utrOk() ? 'none' : 'block';
+  fields.forEach(function (id) {
+    var need = id !== 'faq' && $(id).value.trim() === '';
+    $(id).style.borderColor = need || (id === 'utr' && !utrOk()) ? '#B3261E' : '';
+  });
+  if (!ok || !$('agree').checked) {
+    $('formErr').style.display = 'block';
+    var first = fields.find(function (id) { return $(id).style.borderColor; });
+    if (first) $(first).focus();
+    return;
+  }
+  $('formErr').style.display = 'none';
+  var btn = $('sendBtn');
+  btn.disabled = true; btn.textContent = 'Submitting…';
+  var data = new URLSearchParams();
+  fields.forEach(function (id) { data.append(id, $(id).value.trim()); });
+  data.set('utr', $('utr').value.replace(/\s/g, ''));
+  data.append('website', $('website').value);
+  function done() {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    $('f').style.display = 'none';
+    document.querySelector('.checklist').style.display = 'none';
+    $('thanks').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+  function fail() {
+    btn.disabled = false; btn.textContent = 'Submit';
+    $('sendNote').innerHTML = 'Could not submit. Please check your internet and try again, or <a href="https://wa.me/' + WHATSAPP + '">message us on WhatsApp</a>.';
+  }
+  if (!SHEET_URL) { fail(); return; }
+  fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: data }).then(done).catch(fail);
+});
+</script>
+</body>
+</html>
