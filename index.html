@@ -63,7 +63,7 @@ img,svg{display:block}
 
 .label{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--jade);margin-bottom:14px}
 h1{font-size:clamp(40px,6.4vw,74px);line-height:1.03;font-weight:800;letter-spacing:-.035em;margin:0 0 22px}
-.h1{font-size:clamp(40px,6.4vw,74px);line-height:1.03;font-weight:800;letter-spacing:-.035em;margin:0 0 22px}
+.h1{font-size:clamp(36px,5.6vw,66px);line-height:1.05;font-weight:800;letter-spacing:-.035em;margin:0 auto 22px;max-width:920px}
 h1.label{font-size:12px;line-height:1.4;letter-spacing:.1em;margin:0 0 14px}
 .h1 em,h1 em,h2 em,h3 em{font-style:normal;color:var(--jade)}
 h2{font-size:clamp(30px,4.2vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.025em;margin:0 0 14px}
@@ -286,15 +286,15 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:20px}
 <header class="intro">
   <div class="wrap">
     <h1 class="label fade-in">WhatsApp customer retention, done for you</h1>
-    <p class="h1" id="headline">Most businesses talk to a customer <em>once.</em></p>
-    <p class="lead fade-in" style="animation-delay:.6s">Here's what happens when we look after her for a whole year on WhatsApp. Scroll to follow Ananya through 15 moments, from her first visit to her first anniversary with you.</p>
+    <p class="h1" id="headline">Turn one-time customers into regulars, <em>on WhatsApp.</em></p>
+    <p class="lead fade-in" id="herolead" style="animation-delay:.6s">We set up and run automatic WhatsApp messages (reminders, birthday offers, win-backs and review requests) that bring your past customers back. You don't touch any software.</p>
     <div class="btns fade-in" style="animation-delay:.75s">
-      <a class="btn btn-jade" href="#story">Follow her journey
+      <a class="btn btn-jade" href="#audit" id="heroCta">Get my free audit</a>
+      <a class="btn btn-line" href="#story">See how it works
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v11M5 10l5 5 5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <a class="btn btn-line" href="#audit">Get my free audit</a>
     </div>
-    <a class="scrollcue fade-in" style="animation-delay:1s" href="#story" aria-hidden="true" tabindex="-1"><span class="mouse"></span><span>Scroll</span></a>
+    <a class="scrollcue fade-in" style="animation-delay:1s" href="#story" aria-hidden="true" tabindex="-1"><span class="mouse"></span><span>Scroll to follow one customer's year</span></a>
   </div>
 </header>
 
@@ -581,6 +581,23 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:20px}
 <script>
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* hero copy: one of three versions, picked at random on each visit */
+  var heroes=[
+    {id:'a',h:'Turn one-time customers into regulars, <em>on WhatsApp.</em>',
+     l:"We set up and run automatic WhatsApp messages (reminders, birthday offers, win-backs and review requests) that bring your past customers back. You don't touch any software."},
+    {id:'b',h:'Get your past customers buying again, <em>without lifting a finger.</em>',
+     l:'We bring them back on WhatsApp with reminders, birthday offers and win-back messages. First messages go out within 30 days, with no software to learn and no messages to write.'},
+    {id:'c',h:'Most businesses talk to a customer once. <em>We keep the conversation going.</em>',
+     l:'Simplireply sends your customers the right WhatsApp message at the right time, so they visit again, buy again and refer friends. Fully done for you.'}
+  ];
+  var hero=heroes[Math.floor(Math.random()*heroes.length)];
+  document.getElementById('headline').innerHTML=hero.h;
+  document.getElementById('herolead').textContent=hero.l;
+  document.documentElement.setAttribute('data-hero',hero.id);
+  [].slice.call(document.querySelectorAll('a[href*="calendly.com"]')).forEach(function(a){
+    a.href=a.href.split('?')[0]+'?utm_source=website&utm_medium=homepage&utm_content=hero-'+hero.id;
+  });
 
   /* headline words rise in one by one */
   var h=document.getElementById('headline'), wi=0;
