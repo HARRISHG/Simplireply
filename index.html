@@ -202,6 +202,38 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;
 footer img{height:26px;width:auto}
 footer a{color:var(--ink-2);text-decoration:none;margin-left:20px}
 
+/* pricing + pilot */
+.pricing{padding:88px 0}
+.pricing .head{max-width:720px;margin-bottom:36px}
+.pgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+@media(max-width:940px){.pgrid{grid-template-columns:1fr}}
+.factors{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:560px){.factors{grid-template-columns:1fr}}
+.factor{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;display:flex;gap:14px;align-items:flex-start}
+.factor .ic{flex:none;width:38px;height:38px;border-radius:11px;background:var(--jade-100);display:flex;align-items:center;justify-content:center}
+.factor .ic svg{width:19px;height:19px}
+.factor h4{margin:0 0 3px;font-size:16px;font-weight:800}
+.factor p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.5}
+.pnote{margin-top:16px;color:var(--ink-3);font-size:14px}
+.pilot{background:var(--white);border:2px solid var(--jade);border-radius:24px;padding:30px 28px;position:relative;box-shadow:0 30px 50px -36px rgba(15,32,27,.5)}
+.pilot .tag{position:absolute;top:-14px;left:24px;background:var(--coral);color:var(--ink);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:9px}
+.pilot h3{font-size:clamp(24px,3vw,30px);margin:6px 0 8px}
+.pilot .lede{color:var(--ink-2);margin:0 0 18px}
+.spots{display:flex;align-items:center;gap:10px;margin-bottom:20px;font-size:14px;font-weight:800;color:var(--ink-2)}
+.spots .pips{display:flex;gap:6px}
+.spots .pips i{width:16px;height:16px;border-radius:50%;background:var(--jade);box-shadow:0 0 0 3px var(--jade-100)}
+.spots .pips i.taken{background:var(--line);box-shadow:none}
+.plist{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.plist li{display:flex;gap:10px;font-size:15px;color:var(--ink-2)}
+.plist li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--jade-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.5 2.5L13 6.5' fill='none' stroke='%23127A5E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.plist b{color:var(--ink)}
+.ask{background:var(--mist);border-radius:14px;padding:16px 18px;margin-bottom:22px}
+.ask .t{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--jade-700);margin-bottom:8px}
+.ask ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:14.5px;display:grid;gap:4px}
+.pilot .btns{display:flex;flex-wrap:wrap;gap:10px}
+.pilot .btns .btn{flex:1 1 auto}
+.pilot .fine{margin:14px 0 0;font-size:13px;color:var(--ink-3)}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .w,.fade-in{opacity:1;transform:none}
@@ -217,7 +249,8 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:20px}
     <ul>
       <li><a href="#story">The journey</a></li>
       <li><a href="#behind">What we do</a></li>
-      <li><a href="/offer/#pricing">Pricing</a></li>
+      <li><a href="#pilot">Pilot 5</a></li>
+      <li><a href="#pricing">Pricing</a></li>
     </ul>
     <a class="btn btn-jade btn-sm" href="#audit">Free audit</a>
   </div>
@@ -424,6 +457,55 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:20px}
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 20 20" fill="none"><path d="M4 5h12M4 10h12M4 15h7" stroke="#127A5E" stroke-width="2" stroke-linecap="round"/></svg></div><h4>We write every message</h4><p>In your voice, the way your customers talk. Approved by WhatsApp before it goes out.</p></div>
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 20 20" fill="none"><path d="M4 15l4-5 3 3 5-7" stroke="#127A5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h4>We improve it monthly</h4><p>One test every month on wording, offers and timing. What works stays.</p></div>
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 20 20" fill="none"><rect x="4" y="3" width="12" height="14" rx="2" stroke="#127A5E" stroke-width="2"/><path d="M7 8h6M7 11h6M7 14h3" stroke="#127A5E" stroke-width="2" stroke-linecap="round"/></svg></div><h4>We show you the results</h4><p>A monthly report of repeat sales, reviews and what your customers are telling you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Pricing</span>
+      <h2 class="reveal">Priced for <em>your</em> business, not a template.</h2>
+      <p class="sub reveal">Every business has a different customer list and different goals, so we quote after a short call. Your price depends on:</p>
+    </div>
+    <div class="pgrid">
+      <div>
+        <div class="factors">
+        <div class="factor reveal"><div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="#127A5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><circle cx="14" cy="8" r="2.5"/><path d="M2 16c.6-2.6 2.6-4 5-4s4.4 1.4 5 4M12 16c.3-1.6 1.4-2.6 3-2.6s2.4.8 3 2.6"/></svg></div><div><h4>Size of your customer list</h4><p>How many past customers we bring back into the conversation.</p></div></div>
+        <div class="factor reveal"><div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="#127A5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17V8l7-5 7 5v9"/><path d="M8 17v-5h4v5"/></svg></div><div><h4>Number of branches</h4><p>One location, or several stores and clinics with their own lists.</p></div></div>
+        <div class="factor reveal"><div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="#127A5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12M4 10h12M4 15h7"/></svg></div><div><h4>Flows and campaigns</h4><p>Which of the 15 moments you switch on, and campaigns per month.</p></div></div>
+        <div class="factor reveal"><div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="#127A5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M7 8h6M7 12h3"/></svg></div><div><h4>Your software</h4><p>Connecting your billing software, CRM or online store.</p></div></div>
+        <div class="factor reveal"><div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="#127A5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12v9H8l-4 3z"/></svg></div><div><h4>Languages</h4><p>English only, or messages in your customers' regional languages too.</p></div></div>
+        <div class="factor reveal"><div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="#127A5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15l4-5 3 3 5-7"/></svg></div><div><h4>Reporting and support</h4><p>Monthly report and review call, or a dedicated account manager.</p></div></div>
+        </div>
+        <p class="pnote">WhatsApp's own message charges are billed to you at cost, with nothing added.</p>
+      </div>
+
+      <div class="pilot reveal" id="pilot">
+        <span class="tag">Pilot 5 · Founding customers</span>
+        <h3>We're looking for 5 pilot businesses.</h3>
+        <p class="lede">Be one of our first 5 customers. We set it up and bring back your lost customers, and you help us prove it works.</p>
+        <div class="spots"><span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>5 of 5 spots open</span></div>
+        <ul class="plist">
+          <li><span><b>Free Lost Customer Report:</b> how many customers you've lost and what they're worth</span></li>
+          <li><span><b>Free win-back campaign,</b> done for you. You only pay WhatsApp's charges</span></li>
+          <li><span><b>50% off for your first 3 months</b> if you continue</span></li>
+          <li><span><b>Founding price locked in</b> and direct access to the founder</span></li>
+        </ul>
+        <div class="ask">
+          <div class="t">In return, we ask for</div>
+          <ul>
+            <li>An honest review of your experience</li>
+            <li>Permission to share your results as a case study</li>
+            <li>A short feedback call each month</li>
+          </ul>
+        </div>
+        <div class="btns">
+          <a class="btn btn-jade" href="https://calendly.com/harrish-simplireply/30min">Book a call to join Pilot 5</a>
+          <a class="btn btn-line" href="https://wa.me/917094596877?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20Pilot%205">Ask on WhatsApp</a>
+        </div>
+        <p class="fine">On the call we'll understand your business, show you your lost-customer number and check if the pilot is a fit.</p>
+      </div>
     </div>
   </div>
 </section>
