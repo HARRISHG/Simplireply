@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simplireply: one customer's year on WhatsApp</title>
+<meta name="description" content="See how Simplireply keeps one customer coming back for a whole year on WhatsApp: welcome, tips, feedback, reviews, reminders, birthdays, win-backs and referrals. Fully done for you.">
+<meta name="theme-color" content="#127A5E">
+<meta property="og:title" content="One customer. 8 messages. A year of coming back.">
+<meta property="og:description" content="Scroll through one customer's year on WhatsApp, run for you by Simplireply.">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://simplireply.com/journey/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --jade:#127A5E;--jade-700:#0D5542;--jade-900:#08372A;--jade-300:#88BCAE;--jade-200:#C4DED7;--jade-100:#E7F2EF;
+  --coral:#FF6B4A;--mist:#EAF4EF;--ink:#0F201B;--ink-2:#3A4A45;--ink-3:#5A6B65;
+  --page:#F6F8F7;--white:#FFFFFF;--line:#DCE5E1;--wa:#EFE9E1;--wa-me:#D9FDD3;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font-family:Manrope,'Segoe UI',system-ui,-apple-system,sans-serif;font-weight:500;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--jade)}
+img,svg{display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--jade-300);outline-offset:2px;border-radius:6px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(246,248,247,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav img{height:28px;width:auto}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--ink-2);text-decoration:none;font-size:15px}
+.nav ul a:hover{color:var(--ink)}
+@media(max-width:860px){.nav ul{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:800;font-size:16px;border-radius:12px;padding:15px 24px;min-height:52px;text-decoration:none;border:0;cursor:pointer;transition:background .15s,box-shadow .15s}
+.btn-jade{background:var(--jade);color:var(--white)}
+.btn-jade:hover{background:var(--jade-700)}
+.btn-line{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn-line:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.btn-sm{padding:10px 18px;min-height:42px;font-size:15px}
+.btn svg{width:18px;height:18px}
+
+.label{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--jade);margin-bottom:14px}
+h1{font-size:clamp(40px,6.4vw,72px);line-height:1.03;font-weight:800;letter-spacing:-.035em;margin:0 0 22px}
+h1 em,h2 em{font-style:normal;color:var(--jade)}
+h2{font-size:clamp(30px,4.2vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.025em;margin:0 0 14px}
+h3{font-size:clamp(22px,2.6vw,28px);line-height:1.2;font-weight:800;letter-spacing:-.015em;margin:0 0 10px}
+.lead{font-size:clamp(18px,2.2vw,21px);color:var(--ink-2);margin:0 auto 32px;max-width:620px}
+
+/* intro */
+.intro{text-align:center;padding:84px 0 40px}
+.intro .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.scrollcue{margin-top:44px;display:inline-flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink-3);font-size:14px;text-decoration:none}
+.scrollcue svg{width:22px;height:22px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.scrollcue svg{animation:none}}
+
+/* story */
+.story{position:relative;padding:24px 0 40px}
+.story .wrap{display:grid;grid-template-columns:1fr 400px;gap:64px;align-items:start}
+.steps{position:relative;padding-left:44px}
+.steps::before{content:"";position:absolute;left:13px;top:12px;bottom:12px;width:2px;background:var(--line)}
+.progress{position:absolute;left:13px;top:12px;width:2px;height:0;background:var(--jade);transition:height .35s ease}
+.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;position:relative;opacity:.35;transition:opacity .35s ease}
+.step.on{opacity:1}
+.step .dot{position:absolute;left:-44px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--page);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;transition:all .3s ease}
+.step.on .dot{border-color:var(--jade);background:var(--jade)}
+.step.on .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--white)}
+.when{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--jade-700);background:var(--jade-100);border-radius:8px;padding:5px 10px;margin-bottom:14px;width:max-content}
+.step p{margin:0 0 14px;color:var(--ink-2);font-size:18px;max-width:480px}
+.step .why{font-size:15px;color:var(--ink-3);border-left:3px solid var(--jade-200);padding-left:14px;max-width:460px}
+.step .why b{color:var(--ink)}
+
+/* phone */
+.phonecol{position:sticky;top:96px;height:calc(100vh - 120px);max-height:760px;display:flex;flex-direction:column;justify-content:center}
+.phone{background:var(--ink);border-radius:38px;padding:12px;width:100%;max-width:380px;margin:0 auto;box-shadow:0 30px 60px -30px rgba(15,32,27,.45);height:min(640px,100%)}
+.screen{background:var(--wa);border-radius:28px;overflow:hidden;height:100%;display:flex;flex-direction:column}
+.wa-head{background:var(--jade-900);color:var(--white);display:flex;align-items:center;gap:12px;padding:14px 16px;flex:none}
+.wa-head .av{width:36px;height:36px;border-radius:50%;background:var(--jade);display:flex;align-items:center;justify-content:center;flex:none}
+.wa-head b{display:block;font-size:15px;font-weight:800;line-height:1.3}
+.wa-head small{font-size:12px;opacity:.75}
+.chat{flex:1;overflow-y:auto;padding:14px 12px 18px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth;scrollbar-width:none}
+.chat::-webkit-scrollbar{display:none}
+.chat>*{display:none}
+.chat>.shown{display:flex;animation:pop .4s ease both}
+.chat>.day.shown{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.chat>.shown{animation:none}}
+.day{align-self:center;background:rgba(255,255,255,.8);color:var(--ink-3);font-size:11.5px;padding:4px 10px;border-radius:8px;margin:6px 0 2px;text-align:center}
+.msg{flex-direction:column;max-width:84%;background:var(--white);border-radius:12px;border-top-left-radius:4px;padding:9px 11px 6px;font-size:14px;line-height:1.45;color:var(--ink);box-shadow:0 1px 1px rgba(0,0,0,.06);align-self:flex-start}
+.msg.me{align-self:flex-end;background:var(--wa-me);border-top-left-radius:12px;border-top-right-radius:4px}
+.msg time{display:block;text-align:right;font-size:10.5px;color:var(--ink-3);margin-top:2px}
+.msg .btnrow{display:grid;gap:6px;margin-top:8px}
+.msg .btnrow span{display:block;text-align:center;border-top:1px solid var(--line);padding-top:6px;color:var(--jade);font-weight:800;font-size:13.5px}
+.msg.new{position:relative}
+.msg.new::after{content:"";position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 3px var(--wa)}
+.note{align-self:center;max-width:90%;background:var(--jade-100);color:var(--jade-900);font-size:12.5px;font-weight:800;border-radius:10px;padding:8px 12px;text-align:center}
+.phone-cap{text-align:center;color:var(--ink-3);font-size:13px;margin-top:12px}
+
+/* mobile: phone sticks at the top, steps scroll under it */
+@media(max-width:900px){
+  .story .wrap{grid-template-columns:1fr;gap:0}
+  .phonecol{order:-1;top:68px;z-index:10;height:auto;max-height:none;background:linear-gradient(var(--page) 88%,rgba(246,248,247,0));padding:12px 0 18px}
+  .phone{height:46vh;max-width:330px;border-radius:30px;padding:9px}
+  .screen{border-radius:22px}
+  .phone-cap{display:none}
+  .steps{padding-left:36px}
+  .steps::before,.progress{left:9px}
+  .step{min-height:62vh;justify-content:flex-start;padding-top:24px}
+  .step .dot{left:-36px;top:30px;margin-top:0;width:22px;height:22px}
+  .step p{font-size:16.5px}
+}
+
+/* payoff */
+.payoff{padding:72px 0 88px;text-align:center}
+.payoff h2{max-width:820px;margin:0 auto 16px}
+.tally{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:40px 0 18px}
+@media(max-width:760px){.tally{grid-template-columns:repeat(2,1fr)}}
+.tally div{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px 18px}
+.tally b{display:block;font-size:clamp(34px,5vw,48px);font-weight:800;color:var(--jade);letter-spacing:-.02em;line-height:1.05}
+.tally span{color:var(--ink-2);font-size:15px}
+.small{color:var(--ink-3);font-size:13.5px}
+
+/* behind the scenes */
+.band{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.behind{padding:88px 0}
+.behind .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+@media(max-width:900px){.behind .grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.behind .grid{grid-template-columns:1fr}}
+.card{background:var(--page);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card .ic{width:40px;height:40px;border-radius:12px;background:var(--jade-100);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.card .ic svg{width:20px;height:20px}
+.card h4{font-size:18px;font-weight:800;margin:0 0 6px}
+.card p{margin:0;color:var(--ink-2);font-size:15px}
+.sub{font-size:18px;color:var(--ink-3);max-width:640px;margin:0}
+
+/* final */
+.finalwrap{padding:88px 0}
+.final{background:var(--jade);color:var(--white);border-radius:28px;padding:64px 48px;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--coral);top:-90px;right:-70px}
+.final h2{color:var(--white);position:relative;max-width:720px}
+.final p{color:#D7EBE4;font-size:18px;max-width:560px;margin:0 0 30px;position:relative}
+.final .btns{display:flex;flex-wrap:wrap;gap:12px;position:relative}
+.btn-white{background:var(--white);color:var(--jade-900)}
+.btn-white:hover{background:var(--mist)}
+.btn-ghost{color:var(--white);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);background:none}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--white)}
+@media(max-width:600px){.final{padding:44px 26px}}
+
+footer{padding:16px 0 40px;color:var(--ink-3);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+footer img{height:26px;width:auto}
+footer a{color:var(--ink-2);text-decoration:none;margin-left:20px}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="/" aria-label="Simplireply home"><img src="/assets/logo.svg" alt="simplireply" width="199" height="28"></a>
+    <ul>
+      <li><a href="#story">The journey</a></li>
+      <li><a href="#behind">What we do</a></li>
+      <li><a href="/#pricing">Pricing</a></li>
+    </ul>
+    <a class="btn btn-jade btn-sm" href="#audit">Free audit</a>
+  </div>
+</nav>
+
+<header class="intro">
+  <div class="wrap">
+    <span class="label">One customer's year</span>
+    <h1>Most businesses talk to a customer <em>once.</em></h1>
+    <p class="lead">Here's what happens when we look after her for a whole year on WhatsApp. Scroll to follow Priya, from her first visit to the friend she sends you.</p>
+    <div class="btns">
+      <a class="btn btn-jade" href="#story">Follow her journey
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v11M5 10l5 5 5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn btn-line" href="#audit">Get my free audit</a>
+    </div>
+    <a class="scrollcue" href="#story" aria-hidden="true" tabindex="-1">
+      <span>Scroll</span>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</header>
+
+<section class="story" id="story" aria-label="One customer's year, step by step">
+  <div class="wrap">
+    <div class="steps" id="steps">
+      <div class="progress" id="progress"></div>
+
+      <article class="step" data-step="1">
+        <span class="dot"></span>
+        <span class="when">Day 1 · Welcome</span>
+        <h3>She buys once. We say hello.</h3>
+        <p>Priya scans the QR code at your counter. Within the hour she gets a warm welcome and a reason to save your number.</p>
+        <p class="why"><b>Without this:</b> she leaves, and the only message she ever gets is the bill.</p>
+      </article>
+
+      <article class="step" data-step="2">
+        <span class="dot"></span>
+        <span class="when">Day 3 · Value</span>
+        <h3>Something useful, not an offer.</h3>
+        <p>Three quick tips to get the most out of what she bought. No discount, no pressure.</p>
+        <p class="why"><b>Why it works:</b> customers who feel looked after come back. Not every message should be a sale.</p>
+      </article>
+
+      <article class="step" data-step="3">
+        <span class="dot"></span>
+        <span class="when">Day 7 · Feedback</span>
+        <h3>We ask what she loved.</h3>
+        <p>Two simple questions: what did she love, and what could be better? Her answers go straight into your monthly report.</p>
+        <p class="why"><b>What you get:</b> your real strengths in your customers' words, and problems you can fix before they become complaints.</p>
+      </article>
+
+      <article class="step" data-step="4">
+        <span class="dot"></span>
+        <span class="when">Day 7 · Review</span>
+        <h3>Happy? She's asked for a review.</h3>
+        <p>Because she loved it, she gets a one-tap link to leave a Google review. Unhappy customers go to you first, privately.</p>
+        <p class="why"><b>The result:</b> more reviews from your happiest customers, fewer public surprises.</p>
+      </article>
+
+      <article class="step" data-step="5">
+        <span class="dot"></span>
+        <span class="when">Day 45 · Next visit</span>
+        <h3>A reminder, right on time.</h3>
+        <p>Six weeks later, when she'd normally be due, she gets a nudge with open slots. She books in one tap.</p>
+        <p class="why"><b>Extra visit #1.</b> She'd probably have meant to come back. Now she actually does.</p>
+      </article>
+
+      <article class="step" data-step="6">
+        <span class="dot"></span>
+        <span class="when">Her birthday · Loyalty</span>
+        <h3>We remember her birthday.</h3>
+        <p>A personal wish from your business and a small gift, valid all week. It feels personal because it is.</p>
+        <p class="why"><b>Extra visit #2.</b> Customers remember the businesses that remember them.</p>
+      </article>
+
+      <article class="step" data-step="7">
+        <span class="dot"></span>
+        <span class="when">Day 120 · Win-back</span>
+        <h3>She goes quiet. We notice.</h3>
+        <p>Life gets busy and 90 days pass without a visit. Instead of losing her, she gets a friendly "we miss you" with something new.</p>
+        <p class="why"><b>Extra visit #3.</b> This is the customer most businesses lose without ever knowing it.</p>
+      </article>
+
+      <article class="step" data-step="8">
+        <span class="dot"></span>
+        <span class="when">Day 125 · Referral</span>
+        <h3>She brings a friend.</h3>
+        <p>After her visit, she's invited to refer someone. She and her friend both get a gift.</p>
+        <p class="why"><b>+1 new customer.</b> A happy customer buys again. A loyal one brings others.</p>
+      </article>
+    </div>
+
+    <div class="phonecol">
+      <div class="phone" role="img" aria-label="WhatsApp chat between Priya and the business, growing as you scroll">
+        <div class="screen">
+          <div class="wa-head">
+            <div class="av"><svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><path d="M44 38v-2a9 9 0 0 0-9-9H19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M26 19l-8 8 8 8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><b>Your Business</b><small>Business account</small></div>
+          </div>
+          <div class="chat" id="chat">
+            <span class="day" data-s="1">Day 1</span>
+            <div class="msg" data-s="1">Thanks for visiting us, Priya! 💚 Save this number for offers, reminders and early access to new arrivals.<time>6:42 pm</time></div>
+
+            <span class="day" data-s="2">Day 3</span>
+            <div class="msg" data-s="2">3 quick tips to get the most out of your purchase:<br>1. Keep it away from direct sun<br>2. Clean it gently once a week<br>3. Reply here anytime if you need help<time>11:05 am</time></div>
+
+            <span class="day" data-s="3">Day 7</span>
+            <div class="msg" data-s="3">Quick one, Priya: what did you love about your visit? And one thing we could do better?<time>5:30 pm</time></div>
+            <div class="msg me" data-s="3">Loved the staff! Parking was a bit hard though.<time>5:41 pm</time></div>
+            <div class="note" data-s="3">Added to the owner's monthly insights report</div>
+
+            <div class="msg" data-s="4">So glad you loved it! Would you share that on Google? It really helps us.<div class="btnrow"><span>Leave a review</span></div><time>5:42 pm</time></div>
+            <div class="msg me" data-s="4">Done ⭐⭐⭐⭐⭐<time>5:47 pm</time></div>
+
+            <span class="day" data-s="5">Day 45</span>
+            <div class="msg" data-s="5">Hi Priya! It's been about 6 weeks. Time for your next visit? We have slots this weekend.<div class="btnrow"><span>Sat 11:00 am</span><span>Sun 4:00 pm</span></div><time>10:15 am</time></div>
+            <div class="msg me" data-s="5">Sat 11:00 am<time>10:20 am</time></div>
+            <div class="msg" data-s="5">Booked! See you Saturday. We'll remind you that morning.<time>10:20 am</time></div>
+
+            <span class="day" data-s="6">Her birthday</span>
+            <div class="msg" data-s="6">Happy birthday, Priya! 🎉 From all of us, here's a small gift: 15% off anything you pick this week.<div class="btnrow"><span>Book a visit</span></div><time>9:00 am</time></div>
+            <div class="msg me" data-s="6">Aww thank you!! Coming on Friday 😊<time>9:12 am</time></div>
+
+            <span class="day" data-s="7">Day 120</span>
+            <div class="msg" data-s="7">We miss you, Priya! Something new just arrived that we think you'll love. Come take a look this week?<div class="btnrow"><span>See what's new</span></div><time>4:30 pm</time></div>
+            <div class="msg me" data-s="7">Ooh, I'll drop by this weekend!<time>6:02 pm</time></div>
+
+            <span class="day" data-s="8">Day 125</span>
+            <div class="msg new" data-s="8">Lovely to see you again! Know someone who'd love us too? Refer a friend and you both get a gift.<div class="btnrow"><span>Refer a friend</span></div><time>1:15 pm</time></div>
+            <div class="msg me" data-s="8">Sending this to my sister 💚<time>1:20 pm</time></div>
+          </div>
+        </div>
+      </div>
+      <p class="phone-cap">Example journey. Every message is sent automatically.</p>
+    </div>
+  </div>
+</section>
+
+<section class="payoff">
+  <div class="wrap">
+    <span class="label">The difference</span>
+    <h2>One customer. 8 moments. <em>A year of coming back.</em></h2>
+    <div class="tally">
+      <div><b>8</b><span>messages that felt personal</span></div>
+      <div><b>3</b><span>extra visits she wouldn't have made</span></div>
+      <div><b>1</b><span>Google review</span></div>
+      <div><b>+1</b><span>new customer she referred</span></div>
+    </div>
+    <p class="small">An example journey to show how the system works. Real results depend on your business and your customers.</p>
+  </div>
+</section>
+
+<section class="band behind" id="behind">
+  <div class="wrap">
+    <span class="label">Behind the scenes</span>
+    <h2>You run your business. We run all of this.</h2>
+    <p class="sub">Every message in Priya's year is set up, written and improved by us. You don't touch any software.</p>
+    <div class="grid">
+      <div class="card"><div class="ic"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#127A5E" stroke-width="2"/><path d="M7 10h6M10 7v6" stroke="#127A5E" stroke-width="2" stroke-linecap="round"/></svg></div><h4>We set it up</h4><p>QR codes, consent, your customer list and every flow, live within 30 days.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 20 20" fill="none"><path d="M4 5h12M4 10h12M4 15h7" stroke="#127A5E" stroke-width="2" stroke-linecap="round"/></svg></div><h4>We write every message</h4><p>In your voice, the way your customers talk. Approved by WhatsApp before it goes out.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 20 20" fill="none"><path d="M4 15l4-5 3 3 5-7" stroke="#127A5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h4>We improve it monthly</h4><p>One test every month on wording, offers and timing. What works stays.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 20 20" fill="none"><rect x="4" y="3" width="12" height="14" rx="2" stroke="#127A5E" stroke-width="2"/><path d="M7 8h6M7 11h6M7 14h3" stroke="#127A5E" stroke-width="2" stroke-linecap="round"/></svg></div><h4>We show you the results</h4><p>A monthly report of repeat sales, reviews and what your customers are telling you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="finalwrap" id="audit">
+  <div class="wrap">
+    <div class="final">
+      <h2>How many Priyas are in your customer list?</h2>
+      <p>A free 30-minute retention audit. We pull the number from your billing data and show you what those customers are worth.</p>
+      <div class="btns">
+        <a class="btn btn-white" href="https://wa.me/917094596877?text=Hi%2C%20I%27d%20like%20my%20free%20retention%20audit">Book on WhatsApp</a>
+        <a class="btn btn-ghost" href="https://calendly.com/harrish-simplireply/30min">Pick a time</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="/assets/logo.svg" alt="simplireply" width="185" height="26">
+    <div>© 2026 Simplireply · Chennai
+      <a href="/">Home</a>
+      <a href="mailto:harrish@simplireply.com">harrish@simplireply.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  var items=[].slice.call(document.querySelectorAll('#chat [data-s]'));
+  var chat=document.getElementById('chat');
+  var bar=document.getElementById('progress');
+  var wrap=document.getElementById('steps');
+  var current=0;
+
+  function show(n){
+    if(n===current) return;
+    current=n;
+    items.forEach(function(el){el.classList.toggle('shown',Number(el.getAttribute('data-s'))<=n)});
+    steps.forEach(function(s){s.classList.toggle('on',Number(s.getAttribute('data-step'))<=n)});
+    requestAnimationFrame(function(){chat.scrollTop=chat.scrollHeight});
+  }
+
+  function onScroll(){
+    var mobile=window.innerWidth<=900;
+    var mid=window.innerHeight*(mobile?0.8:0.6);
+    var n=0;
+    steps.forEach(function(s){ if(s.querySelector('h3').getBoundingClientRect().top<mid) n=Number(s.getAttribute('data-step')); });
+    show(Math.max(n,1));
+    var r=wrap.getBoundingClientRect();
+    var p=Math.min(1,Math.max(0,(mid-r.top)/r.height));
+    bar.style.height=(p*(r.height-24))+'px';
+  }
+
+  var ticking=false;
+  addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(function(){onScroll();ticking=false})} },{passive:true});
+  addEventListener('resize',onScroll);
+  current=-1; onScroll();
+})();
+</script>
+</body>
+</html>
