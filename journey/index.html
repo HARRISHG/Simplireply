@@ -82,12 +82,20 @@ h3{font-size:clamp(20px,2.3vw,25px);line-height:1.2;font-weight:800;letter-spaci
 @keyframes ring{0%{opacity:.7;transform:scale(.7)}100%{opacity:0;transform:scale(1.5)}}
 .when{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--jade-700);background:var(--jade-100);border-radius:8px;padding:4px 10px;margin-bottom:10px;width:max-content}
 .step p{margin:0;color:var(--ink-2);font-size:17px;max-width:470px}
+.out{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.out span{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;border-radius:10px;padding:5px 11px;transform:translateY(8px) scale(.9);opacity:0;transition:transform .5s var(--spring),opacity .3s ease}
+.out i{font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.o-biz{background:var(--jade);color:var(--white)}
+.o-cus{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.o-cus i{color:var(--jade)}
+.step.on .out span,.step.past .out span{transform:none;opacity:1}
+.step.on .o-cus{transition-delay:.12s}
 .win{display:inline-block;margin-top:10px;font-size:13px;font-weight:800;color:var(--white);background:var(--jade);border-radius:20px;padding:3px 12px;transform:scale(.6);opacity:0;transition:transform .5s var(--spring) .15s,opacity .3s ease .15s;width:max-content}
 .step.on .win,.step.past .win{transform:none;opacity:1}
 
 .phonecol{position:sticky;top:84px;height:calc(100vh - 104px);max-height:760px;display:flex;flex-direction:column;justify-content:center;perspective:1200px}
 .glow{position:absolute;width:340px;height:340px;border-radius:50%;filter:blur(60px);opacity:.4;left:50%;top:50%;margin:-170px 0 0 -170px;background:radial-gradient(circle,var(--jade-300),transparent 70%);transition:transform .8s ease,background .8s ease;z-index:0}
-.phone{position:relative;z-index:1;background:var(--ink);border-radius:38px;padding:12px;width:100%;max-width:370px;margin:0 auto;box-shadow:0 40px 70px -30px rgba(15,32,27,.5);height:min(620px,100%);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.phone{position:relative;z-index:1;background:var(--ink);border-radius:38px;padding:12px;width:100%;max-width:370px;margin:0 auto;box-shadow:0 40px 70px -30px rgba(15,32,27,.5);height:min(560px,calc(100% - 120px));transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .screen{background:var(--wa);border-radius:28px;overflow:hidden;height:100%;display:flex;flex-direction:column;position:relative}
 .wa-head{background:var(--jade-900);color:var(--white);display:flex;align-items:center;gap:12px;padding:13px 16px;flex:none}
 .wa-head .av{width:36px;height:36px;border-radius:50%;background:var(--jade);display:flex;align-items:center;justify-content:center;flex:none}
@@ -123,13 +131,23 @@ h3{font-size:clamp(20px,2.3vw,25px);line-height:1.2;font-weight:800;letter-spaci
 .burst b{position:absolute;width:8px;height:8px;border-radius:2px;opacity:0}
 .burst.go b{animation:confetti 1.2s ease-out forwards}
 @keyframes confetti{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
-.phone-cap{position:relative;z-index:1;text-align:center;color:var(--ink-3);font-size:13px;margin-top:12px}
+.phone-cap{position:relative;z-index:1;text-align:center;color:var(--ink-3);font-size:12.5px;margin-top:10px}
+.score{position:relative;z-index:1;max-width:370px;width:100%;margin:14px auto 0;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;box-shadow:0 12px 24px -18px rgba(15,32,27,.35)}
+.score .t{grid-column:1/-1;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.score b{display:block;font-size:22px;font-weight:800;color:var(--jade);line-height:1.1}
+.score b.bump{animation:bump .6s var(--spring)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.5);color:var(--coral)}100%{transform:scale(1)}}
+.score span{font-size:11.5px;color:var(--ink-2);line-height:1.2;display:block}
 
 @media(max-width:900px){
   .story .wrap{grid-template-columns:1fr;gap:0}
-  .phonecol{order:-1;top:64px;z-index:10;height:auto;max-height:none;background:linear-gradient(var(--page) 90%,rgba(246,248,247,0));padding:10px 0 16px;perspective:none}
+  .phonecol{order:-1;top:64px;z-index:10;height:auto;max-height:none;background:linear-gradient(var(--page) 94%,rgba(246,248,247,0));padding:10px 0 22px;perspective:none}
   .glow{display:none}
-  .phone{height:44vh;max-width:330px;border-radius:30px;padding:9px;transform:none!important}
+  .score{max-width:330px;margin-top:8px;padding:6px 8px}
+  .score .t{display:none}
+  .score b{font-size:17px}
+  .score span{font-size:10.5px}
+  .phone{height:38vh;max-width:330px;border-radius:30px;padding:9px;transform:none!important}
   .screen,.burst{border-radius:22px}
   .phone-cap{display:none}
   .steps{padding-left:34px}
@@ -137,6 +155,7 @@ h3{font-size:clamp(20px,2.3vw,25px);line-height:1.2;font-weight:800;letter-spaci
   .step{min-height:38vh;justify-content:flex-start;padding-top:18px}
   .step .dot{left:-34px;top:24px;margin-top:0;width:22px;height:22px}
   .step p{font-size:16px}
+  .out span{font-size:12.5px;padding:4px 9px}
 }
 
 .payoff{padding:64px 0 84px;text-align:center}
@@ -226,70 +245,78 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:20px}
 
       <article class="step" data-step="1"><span class="dot"></span><div class="inner">
         <span class="when">Day 1 · Welcome</span><h3>She buys once. We say hello.</h3>
-        <p>Ananya scans the QR at your counter and gets a warm welcome within the hour.</p></div></article>
+        <p>Ananya scans the QR at your counter and gets a warm welcome within the hour.</p>
+        <div class="out"><span class="o-biz"><i>You get</i>Her number, with consent</span><span class="o-cus"><i>Ananya gets</i>A warm welcome</span></div></div></article>
 
       <article class="step" data-step="2"><span class="dot"></span><div class="inner">
         <span class="when">Day 3 · Care tips</span><h3>Something useful, not an offer.</h3>
-        <p>Three quick tips to get the most out of what she bought.</p></div></article>
+        <p>Three quick tips to get the most out of what she bought.</p>
+        <div class="out"><span class="o-biz"><i>You get</i>Trust, not a hard sell</span><span class="o-cus"><i>Ananya gets</i>More from her purchase</span></div></div></article>
 
       <article class="step" data-step="3"><span class="dot"></span><div class="inner">
         <span class="when">Day 7 · Feedback</span><h3>We ask what she loved.</h3>
-        <p>Her answer lands in your monthly report: your real strengths, in her words.</p></div></article>
+        <p>Her answer lands in your monthly report: your real strengths, in her words.</p>
+        <div class="out"><span class="o-biz"><i>You get</i>Real feedback for your report</span><span class="o-cus"><i>Ananya gets</i>Feels heard</span></div></div></article>
 
       <article class="step" data-step="4"><span class="dot"></span><div class="inner">
         <span class="when">Day 7 · Review</span><h3>Happy? One tap to Google.</h3>
         <p>Only happy customers are asked. Unhappy ones reach you first, privately.</p>
-        <span class="win">+1 Google review</span></div></article>
+        <div class="out"><span class="o-biz"><i>You get</i>+1 Google review</span><span class="o-cus"><i>Ananya gets</i>Shares her love in one tap</span></div></div></article>
 
       <article class="step" data-step="5"><span class="dot"></span><div class="inner">
         <span class="when">Day 14 · Honest advice</span><h3>We tell her what <em>not</em> to buy.</h3>
-        <p>Serve, don't sell. Honest advice builds the trust that keeps her for years.</p></div></article>
+        <p>Serve, don't sell. Honest advice builds the trust that keeps her for years.</p>
+        <div class="out"><span class="o-biz"><i>You get</i>Trust that lasts years</span><span class="o-cus"><i>Ananya gets</i>Honest advice, money saved</span></div></div></article>
 
       <article class="step" data-step="6"><span class="dot"></span><div class="inner">
         <span class="when">Day 30 · Early access</span><h3>She sees new arrivals first.</h3>
-        <p>Regulars get a 24-hour head start. It feels like being on the inside.</p></div></article>
+        <p>Regulars get a 24-hour head start. It feels like being on the inside.</p>
+        <div class="out"><span class="o-biz"><i>You get</i>Launch-day buzz</span><span class="o-cus"><i>Ananya gets</i>Feels like an insider</span></div></div></article>
 
       <article class="step" data-step="7"><span class="dot"></span><div class="inner">
         <span class="when">Day 45 · Next visit</span><h3>A nudge, right on time.</h3>
         <p>When she'd normally be due, she books her next visit in one tap.</p>
-        <span class="win">Extra visit #1</span></div></article>
+        <div class="out"><span class="o-biz"><i>You get</i>Extra visit #1</span><span class="o-cus"><i>Ananya gets</i>Books without a phone call</span></div></div></article>
 
       <article class="step" data-step="8"><span class="dot"></span><div class="inner">
         <span class="when">Day 46 · Reminder</span><h3>No forgetting, no no-show.</h3>
-        <p>A morning reminder with the time and a map pin.</p></div></article>
+        <p>A morning reminder with the time and a map pin.</p>
+        <div class="out"><span class="o-biz"><i>You get</i>No no-show</span><span class="o-cus"><i>Ananya gets</i>Never forgets</span></div></div></article>
 
       <article class="step" data-step="9"><span class="dot"></span><div class="inner">
         <span class="when">Day 75 · Points</span><h3>Her points are waiting.</h3>
-        <p>A friendly update on what she's earned, and when it expires.</p></div></article>
+        <p>A friendly update on what she's earned, and when it expires.</p>
+        <div class="out"><span class="o-biz"><i>You get</i>A reason to come back</span><span class="o-cus"><i>Ananya gets</i>Rewards she can actually use</span></div></div></article>
 
       <article class="step" data-step="10"><span class="dot"></span><div class="inner">
         <span class="when">Day 90 · Festival</span><h3>A private festival preview.</h3>
         <p>Sent only to regulars like her, not blasted to everyone.</p>
-        <span class="win">Extra visit #2</span></div></article>
+        <div class="out"><span class="o-biz"><i>You get</i>Extra visit #2</span><span class="o-cus"><i>Ananya gets</i>Shops before the crowds</span></div></div></article>
 
       <article class="step" data-step="11"><span class="dot"></span><div class="inner">
         <span class="when">Her birthday · Gift</span><h3>We remember her birthday.</h3>
         <p>A personal wish and a small gift, valid all week.</p>
-        <span class="win">Extra visit #3</span></div></article>
+        <div class="out"><span class="o-biz"><i>You get</i>Extra visit #3</span><span class="o-cus"><i>Ananya gets</i>Feels remembered</span></div></div></article>
 
       <article class="step" data-step="12"><span class="dot"></span><div class="inner">
         <span class="when">Day 210 · Win-back</span><h3>She goes quiet. We notice.</h3>
         <p>90 days without a visit. Instead of losing her, she hears "we miss you".</p>
-        <span class="win">Extra visit #4</span></div></article>
+        <div class="out"><span class="o-biz"><i>You get</i>Extra visit #4: customer saved</span><span class="o-cus"><i>Ananya gets</i>Finds something new</span></div></div></article>
 
       <article class="step" data-step="13"><span class="dot"></span><div class="inner">
         <span class="when">Day 215 · Referral</span><h3>She brings her sister.</h3>
         <p>Both get a gift. Your newest customer arrives through your happiest one.</p>
-        <span class="win">+1 new customer</span></div></article>
+        <div class="out"><span class="o-biz"><i>You get</i>+1 new customer</span><span class="o-cus"><i>Ananya gets</i>Gifts for her and her sister</span></div></div></article>
 
       <article class="step" data-step="14"><span class="dot"></span><div class="inner">
         <span class="when">Day 280 · Your next idea</span><h3>We ask before you launch.</h3>
-        <p>A one-tap poll tells you what customers want next. Her vote counts.</p></div></article>
+        <p>A one-tap poll tells you what customers want next. Her vote counts.</p>
+        <div class="out"><span class="o-biz"><i>You get</i>Know what to launch next</span><span class="o-cus"><i>Ananya gets</i>A say in what's next</span></div></div></article>
 
       <article class="step" data-step="15"><span class="dot"></span><div class="inner">
         <span class="when">Day 365 · One year</span><h3>A year together. She's a VIP.</h3>
         <p>We thank her for a year with you, and she gets VIP perks. That's loyalty.</p>
-        <span class="win">Loyal for life</span></div></article>
+        <div class="out"><span class="o-biz"><i>You get</i>A loyal customer for years</span><span class="o-cus"><i>Ananya gets</i>VIP perks</span></div></div></article>
     </div>
 
     <div class="phonecol" id="phonecol">
@@ -360,6 +387,13 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:20px}
           <div class="typing" id="typing"><i></i><i></i><i></i></div>
           <div class="burst" id="burst"></div>
         </div>
+      </div>
+      <div class="score" aria-live="polite">
+        <div class="t">What your business has gained so far</div>
+        <div><b id="sc-visits">0</b><span data-one="extra visit" data-many="extra visits">extra visits</span></div>
+        <div><b id="sc-reviews">0</b><span data-one="review" data-many="reviews">reviews</span></div>
+        <div><b id="sc-refs">0</b><span data-one="referral" data-many="referrals">referrals</span></div>
+        <div><b id="sc-ins">0</b><span data-one="insight" data-many="insights">insights</span></div>
       </div>
       <p class="phone-cap">Example journey. Every message is sent automatically.</p>
     </div>
@@ -456,6 +490,15 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:20px}
   function scrollChat(){chat.scrollTop=chat.scrollHeight;}
   function setCount(n){countEl.textContent=n;countEl.classList.remove('flip');void countEl.offsetWidth;countEl.classList.add('flip');}
 
+  var gains={visits:[7,10,11,12],reviews:[4],refs:[13],ins:[3,14]};
+  var scoreEls={visits:document.getElementById('sc-visits'),reviews:document.getElementById('sc-reviews'),refs:document.getElementById('sc-refs'),ins:document.getElementById('sc-ins')};
+  function updateScore(n){
+    Object.keys(gains).forEach(function(k){
+      var v=gains[k].filter(function(x){return x<=n;}).length, el=scoreEls[k], lab=el.nextElementSibling;
+      lab.textContent=v===1?lab.getAttribute('data-one'):lab.getAttribute('data-many');
+      if(String(v)!==el.textContent){var up=v>Number(el.textContent);el.textContent=v;if(up&&!reduce){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');}}
+    });
+  }
   function show(n){
     if(n===current) return;
     var forwardOne=(n===current+1)&&!reduce;
@@ -480,6 +523,7 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:20px}
     }
     steps.forEach(function(s){var k=Number(s.getAttribute('data-step'));s.classList.toggle('on',k===n);s.classList.toggle('past',k<n);});
     setCount(n);
+    updateScore(n);
     glow.style.background='radial-gradient(circle,'+glowColors[n%glowColors.length]+',transparent 70%)';
     current=n;
     requestAnimationFrame(scrollChat);
