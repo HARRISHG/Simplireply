@@ -252,6 +252,19 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:20px}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{margin:0;padding:0 22px 20px;color:var(--ink-2)}
 
+.persona{max-width:620px;margin:30px auto 0;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px 20px;text-align:left;box-shadow:0 18px 34px -26px rgba(15,32,27,.45)}
+.persona .pt{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--jade);margin-bottom:10px}
+.prow{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.pfield{flex:1 1 240px;display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;color:var(--ink-2)}
+.pfield input{font:inherit;font-weight:500;font-size:16px;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--page);min-height:44px}
+.pfield input:focus{outline:none;border-color:var(--jade);box-shadow:0 0 0 3px var(--jade-100)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{font:inherit;font-weight:800;font-size:14px;border:1px solid var(--line);background:var(--page);color:var(--ink-2);border-radius:999px;padding:7px 14px;cursor:pointer;transition:all .2s var(--spring)}
+.chips button[aria-checked="true"]{background:var(--jade);border-color:var(--jade);color:var(--white)}
+.chips button:hover{transform:translateY(-1px)}
+.cn,[data-k]{transition:background .4s}
+.flash{background:#FFE7A3;border-radius:4px}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .w,.fade-in{opacity:1;transform:none}
@@ -275,7 +288,7 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:20px}
 <header class="intro">
   <div class="wrap">
     <h1 class="label fade-in">WhatsApp automation for clinics</h1>
-    <p class="h1" id="headline">See what your patients would get <em>on WhatsApp.</em></p>
+    <p class="h1" id="headline">See what <span id="hName">your</span> patients would get <em>on WhatsApp.</em></p>
     <p class="lead fade-in" style="animation-delay:.6s">This is a live demo of the automation we set up for clinics. Scroll to follow one patient's year: aftercare, reminders, reviews, check-up recalls and family referrals, all sent automatically.</p>
     <div class="btns fade-in" style="animation-delay:.75s">
       <a class="btn btn-jade" href="#story">Start the demo
@@ -283,6 +296,20 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:20px}
       </a>
       <a class="btn btn-line" href="#cta">Book a call</a>
     </div>
+    <form class="persona fade-in" id="persona" style="animation-delay:.9s" onsubmit="return false" aria-label="Personalise this demo">
+      <div class="pt">Personalise this demo</div>
+      <div class="prow">
+        <label class="pfield"><span>Clinic name</span><input id="clinicName" type="text" maxlength="40" placeholder="e.g. Sunrise Dental" autocomplete="off"></label>
+        <button type="button" class="btn btn-line btn-sm" id="copyLink">Copy demo link</button>
+      </div>
+      <div class="chips" role="radiogroup" aria-label="Clinic type">
+        <button type="button" role="radio" data-type="general" aria-checked="true">Multi-speciality</button>
+        <button type="button" role="radio" data-type="dental" aria-checked="false">Dental</button>
+        <button type="button" role="radio" data-type="skin" aria-checked="false">Skin &amp; hair</button>
+        <button type="button" role="radio" data-type="physio" aria-checked="false">Physio</button>
+        <button type="button" role="radio" data-type="eye" aria-checked="false">Eye</button>
+      </div>
+    </form>
     <a class="scrollcue fade-in" style="animation-delay:1s" href="#story" aria-hidden="true" tabindex="-1"><span class="mouse"></span><span>Scroll to follow one patient's year</span></a>
   </div>
 </header>
@@ -359,8 +386,8 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:20px}
 
       <article class="step" data-step="14"><span class="dot"></span><div class="inner">
         <span class="when">Day 300 · Your next idea</span><h3>We ask before you change things.</h3>
-        <p>A one-tap poll tells you what patients want, like evening timings.</p>
-        <div class="out"><span class="o-biz"><i>Clinic gets</i>Know what patients want</span><span class="o-cus"><i>Ananya gets</i>A say in clinic timings</span></div></div></article>
+        <p>A one-tap poll tells you what patients want before you change timings or add a service.</p>
+        <div class="out"><span class="o-biz"><i>Clinic gets</i>Know what patients want</span><span class="o-cus"><i>Ananya gets</i>A say in what's next</span></div></div></article>
 
       <article class="step" data-step="15"><span class="dot"></span><div class="inner">
         <span class="when">Day 365 · One year</span><h3>A year together. A loyal patient.</h3>
@@ -374,15 +401,15 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:20px}
         <div class="screen">
           <div class="wa-head">
             <div class="av"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div>
-            <div><b>Your Clinic</b><small id="status">Business account</small></div>
+            <div><b><span class="cn">Your Clinic</span></b><small id="status">Business account</small></div>
             <div class="counter" aria-hidden="true"><span id="count">1</span> / 15</div>
           </div>
           <div class="chat" id="chat">
             <span class="day" data-s="1">Day 1</span>
-            <div class="msg" data-s="1">Thanks for visiting Your Clinic, Ananya! 💚 Save this number for appointments, reminders and health tips.<time>6:42 pm</time></div>
-            <div class="msg" data-s="2">After today's treatment:<br>1. Avoid very hot food for 2 hours<br>2. Take your medicine after meals<br>3. Reply here if anything feels unusual<time>7:10 pm</time></div>
+            <div class="msg" data-s="1">Thanks for visiting <span class="cn">Your Clinic</span>, Ananya! 💚 Save this number for appointments, reminders and health tips.<time>6:42 pm</time></div>
+            <div class="msg" data-s="2">After today's <span data-k="treat">treatment</span>:<br><span data-k="aftercare">1. Avoid very hot food for 2 hours<br>2. Take your medicine after meals<br>3. Reply here if anything feels unusual</span><time>7:10 pm</time></div>
             <span class="day" data-s="3">Day 2</span>
-            <div class="msg" data-s="3">Good morning, Ananya! How are you feeling after yesterday's treatment?<div class="btnrow"><span>1. Feeling good</span><span>2. Some discomfort</span></div><time>9:00 am</time></div>
+            <div class="msg" data-s="3">Good morning, Ananya! How are you feeling after yesterday's <span data-k="treat">treatment</span>?<div class="btnrow"><span>1. Feeling good</span><span>2. Some discomfort</span></div><time>9:00 am</time></div>
             <div class="msg me" data-s="3">1. Feeling good 😊<time>9:14 am</time></div>
             <span class="day" data-s="4">Day 3</span>
             <div class="msg" data-s="4">What did you like about your visit? And one thing we could do better?<time>5:30 pm</time></div>
@@ -391,32 +418,32 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:20px}
             <div class="msg" data-s="5">So glad you had a good experience! Would you share it on Google? It helps other patients find us.<div class="btnrow"><span>Leave a review</span></div><time>5:42 pm</time></div>
             <div class="msg me" data-s="5">Done ⭐⭐⭐⭐⭐<time>5:47 pm</time></div>
             <span class="day" data-s="6">Day 14</span>
-            <div class="msg" data-s="6">Hi Ananya! It's time to book session 2 of your treatment. Pick a slot that suits you:<div class="btnrow"><span>Sat 11:00 am</span><span>Mon 6:30 pm</span></div><time>10:15 am</time></div>
+            <div class="msg" data-s="6">Hi Ananya! It's time to book <span data-k="next">session 2 of your treatment</span>. Pick a slot that suits you:<div class="btnrow"><span>Sat 11:00 am</span><span>Mon 6:30 pm</span></div><time>10:15 am</time></div>
             <div class="msg me" data-s="6">Sat 11:00 am<time>10:20 am</time></div>
             <span class="day" data-s="7">Day 20</span>
-            <div class="msg" data-s="7">Reminder: your appointment is tomorrow at 11:00 am with Dr. Meera. Reply 1 to confirm or 2 to reschedule.<time>11:00 am</time></div>
+            <div class="msg" data-s="7">Reminder: your appointment is tomorrow at 11:00 am with <span data-k="doctor">Dr. Meera</span>. Reply 1 to confirm or 2 to reschedule.<time>11:00 am</time></div>
             <div class="msg me" data-s="7">1<time>11:03 am</time></div>
             <span class="day" data-s="8">Day 21</span>
             <div class="msg" data-s="8">See you today at 11:00 am! 📍 Here's our location. Parking is available behind the clinic.<time>8:30 am</time></div>
             <span class="day" data-s="9">Day 45</span>
-            <div class="msg" data-s="9">Quick note: you don't need a follow-up visit yet. Everything looked great. We'll remind you when it's due. 🙂<time>12:10 pm</time></div>
+            <div class="msg" data-s="9">Quick note: <span data-k="honest">you don't need a follow-up visit yet. Everything looked great. We'll remind you when it's due.</span> 🙂<time>12:10 pm</time></div>
             <div class="msg me" data-s="9">That's so honest, thank you 🙏<time>12:30 pm</time></div>
             <span class="day" data-s="10">Day 90</span>
-            <div class="msg" data-s="10">Monsoon health tip 🌧️ Drink boiled water, and wash fruits well. Reply here if you have any symptoms you'd like checked.<time>7:00 pm</time></div>
+            <div class="msg" data-s="10"><span data-k="tip">Monsoon health tip 🌧️ Drink boiled water, and wash fruits well. Reply here if you have any symptoms you'd like checked.</span><time>7:00 pm</time></div>
             <span class="day" data-s="11">Her birthday</span>
-            <div class="msg" data-s="11">Happy birthday, Ananya! 🎉 From everyone at Your Clinic, a free consultation this month as our gift.<div class="btnrow"><span>Book my visit</span></div><time>9:00 am</time></div>
+            <div class="msg" data-s="11">Happy birthday, Ananya! 🎉 From everyone at <span class="cn">Your Clinic</span>, <span data-k="gift">a free consultation this month</span> as our gift.<div class="btnrow"><span>Book my visit</span></div><time>9:00 am</time></div>
             <div class="msg me" data-s="11">Aww thank you!! Booking now 😊<time>9:12 am</time></div>
             <span class="day" data-s="12">Day 180</span>
-            <div class="msg" data-s="12">Hi Ananya, it's been 6 months since your last visit. Time for your check-up?<div class="btnrow"><span>Book a check-up</span></div><time>10:00 am</time></div>
+            <div class="msg" data-s="12">Hi Ananya, it's been <span data-k="recall">6 months since your last visit. Time for your check-up?</span><div class="btnrow"><span>Book a check-up</span></div><time>10:00 am</time></div>
             <div class="msg me" data-s="12">Yes please, next week!<time>10:32 am</time></div>
             <span class="day" data-s="13">Day 185</span>
-            <div class="msg" data-s="13">Lovely to see you again! Add a family member to our check-up plan and you both save 15% 💚<div class="btnrow"><span>Add a family member</span></div><time>1:15 pm</time></div>
+            <div class="msg" data-s="13">Lovely to see you again! <span data-k="family">Add a family member to our check-up plan and you both save 15%</span> 💚<div class="btnrow"><span>Add a family member</span></div><time>1:15 pm</time></div>
             <div class="msg me" data-s="13">Adding my mother!<time>1:20 pm</time></div>
             <span class="day" data-s="14">Day 300</span>
-            <div class="msg" data-s="14">We're planning evening appointments. Would slots after 7 pm work for you?<div class="btnrow"><span>Yes!</span><span>No, daytime is fine</span></div><time>7:00 pm</time></div>
+            <div class="msg" data-s="14">We're planning something new. <span data-k="poll">Would evening appointments after 7 pm work for you?</span><div class="btnrow"><span>Yes!</span><span>Not for me</span></div><time>7:00 pm</time></div>
             <div class="msg me" data-s="14">Yes!<time>7:05 pm</time></div>
             <span class="day" data-s="15">Day 365</span>
-            <div class="msg" data-s="15">One year with Your Clinic today, Ananya! 🥳 Thank you for trusting us. You now get priority booking on every visit.<time>10:00 am</time></div>
+            <div class="msg" data-s="15">One year with <span class="cn">Your Clinic</span> today, Ananya! 🥳 Thank you for trusting us. You now get priority booking on every visit.<time>10:00 am</time></div>
             <div class="msg me" data-s="15">Best clinic ever 💚<time>10:04 am</time></div>
           </div>
           <div class="typing" id="typing"><i></i><i></i><i></i></div>
@@ -489,10 +516,49 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:20px}
 <script>
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var chat=document.getElementById('chat');
+  /* personalise: clinic name and clinic type, also readable from ?clinic=&type= */
+  var T={
+    general:{treat:'treatment',aftercare:'1. Avoid very hot food for 2 hours<br>2. Take your medicine after meals<br>3. Reply here if anything feels unusual',next:'session 2 of your treatment',doctor:'Dr. Meera',honest:"you don't need a follow-up visit yet. Everything looked great. We'll remind you when it's due.",tip:"Monsoon health tip 🌧️ Drink boiled water, and wash fruits well. Reply here if you have any symptoms you'd like checked.",gift:'a free consultation this month',recall:'6 months since your last visit. Time for your check-up?',family:'Add a family member to our check-up plan and you both save 15%',poll:'Would evening appointments after 7 pm work for you?'},
+    dental:{treat:'root canal treatment',aftercare:'1. Avoid chewing on that side for 24 hours<br>2. Take the prescribed painkiller after food<br>3. Reply here if the swelling increases',next:'session 2 of your root canal',doctor:'Dr. Meera',honest:"you don't need a cleaning yet. Your gums look healthy. We'll remind you in 6 months.",tip:'Brushing tip 🪥 Brush for 2 minutes, twice a day, and change your brush every 3 months.',gift:'a free dental check-up this month',recall:'6 months since your last cleaning. Time for your check-up?',family:'Add a family member to our dental check-up plan and you both save 15%',poll:'Would Sunday morning appointments work for you?'},
+    skin:{treat:'acne treatment session',aftercare:'1. Avoid direct sun for 48 hours<br>2. Apply the prescribed cream at night<br>3. Use sunscreen whenever you step out',next:'your second acne treatment session',doctor:'Dr. Rao',honest:"you don't need the peel package. Your skin is responding well to the current plan.",tip:"Summer skin tip ☀️ Reapply sunscreen every 3 hours when you're outdoors.",gift:'a free skin consultation this month',recall:'3 months since your last review. Time for a skin check?',family:'Bring a friend or family member for a skin consultation and you both get 15% off',poll:'Would you join a free weekend skincare workshop?'},
+    physio:{treat:'knee physiotherapy session',aftercare:'1. Ice the knee for 15 minutes tonight<br>2. Do the 3 exercises we showed you, twice a day<br>3. Avoid stairs where you can for 2 days',next:'your next physio session',doctor:'Dr. Arjun',honest:"you don't need more sessions this month. Keep up your home exercises.",tip:'Posture tip 🧘 Take a 2-minute stretch break for every hour at your desk.',gift:'a free posture assessment this month',recall:'3 months since your last session. Time for a follow-up check?',family:'Add a family member and you both save 15% on their first assessment',poll:'Would early-morning sessions at 7 am work for you?'},
+    eye:{treat:'eye check-up',aftercare:"1. New glasses can feel strange for 2–3 days, that's normal<br>2. Use the eye drops twice a day<br>3. At screens, look away every 20 minutes",next:'your contact lens fitting',doctor:'Dr. Fathima',honest:"you don't need new glasses yet. Your power hasn't changed.",tip:'Screen tip 👀 Every 20 minutes, look 20 feet away for 20 seconds.',gift:'a free eye check-up this month',recall:'a year since your last eye test. Time for your annual check-up?',family:'Bring your parents for an eye check-up and you both save 15%',poll:'Would evening appointments after 7 pm work for you?'}
+  };
+  var nameInput=document.getElementById('clinicName'), chips=[].slice.call(document.querySelectorAll('.chips button'));
+  var hName=document.getElementById('hName');
+  var state={name:'',type:'general'};
+  function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+  function flash(el){ if(reduce) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); setTimeout(function(){el.classList.remove('flash');},700); }
+  function apply(first){
+    var nm=state.name.trim(), t=T[state.type]||T.general;
+    [].slice.call(document.querySelectorAll('.cn')).forEach(function(el){var v=nm||'Your Clinic'; if(el.textContent!==v){el.textContent=v; if(!first) flash(el);}});
+    document.getElementById('hName').textContent=nm?nm+"'s":'your';
+    [].slice.call(document.querySelectorAll('[data-k]')).forEach(function(el){var v=t[el.getAttribute('data-k')]; if(v!=null&&el.innerHTML!==v){el.innerHTML=v; if(!first) flash(el);}});
+    chips.forEach(function(c){c.setAttribute('aria-checked',String(c.getAttribute('data-type')===state.type));});
+    var q=new URLSearchParams(); if(nm) q.set('clinic',nm); if(state.type!=='general') q.set('type',state.type);
+    var qs=q.toString(); history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);
+    if(nm) document.title=nm+': WhatsApp automation demo | Simplireply';
+    chat.scrollTop=chat.scrollHeight;
+  }
+  var params=new URLSearchParams(location.search);
+  if(params.get('clinic')){state.name=params.get('clinic').slice(0,40);nameInput.value=state.name;}
+  if(T[params.get('type')]) state.type=params.get('type');
+  nameInput.addEventListener('input',function(){state.name=nameInput.value;apply(false);});
+  chips.forEach(function(c){c.addEventListener('click',function(){state.type=c.getAttribute('data-type');apply(false);});});
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var b=this, url=location.href.split('#')[0];
+    function done(){b.textContent='Link copied ✓';setTimeout(function(){b.textContent='Copy demo link';},1800);}
+    if(navigator.clipboard){navigator.clipboard.writeText(url).then(done,function(){prompt('Copy this link',url);});}else{prompt('Copy this link',url);}
+  });
+
+  apply(true);
+
   /* headline words rise in one by one */
   var h=document.getElementById('headline'), wi=0;
   [].slice.call(h.childNodes).forEach(function(node){
-    var isEm=node.nodeType===1, frag=document.createDocumentFragment();
+    var isEm=node.nodeType===1&&node.tagName==='EM', frag=document.createDocumentFragment();
+    if(node.nodeType===1&&!isEm){ var keep=node.cloneNode(true); keep.className='w'; keep.style.animationDelay=(0.08*wi++)+'s'; keep.style.display='inline-block'; var f2=document.createDocumentFragment(); f2.appendChild(keep); h.replaceChild(f2,node); return; }
     node.textContent.split(/(\s+)/).forEach(function(part){
       if(!part) return;
       if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return;}
